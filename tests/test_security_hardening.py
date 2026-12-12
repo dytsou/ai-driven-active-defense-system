@@ -89,6 +89,7 @@ def test_mfa_send_rate_limited_per_user(
 ):
     from app.db.models import User
 
+    monkeypatch.setattr("app.services.rate_limiter.time.time", lambda: 120.0)
     monkeypatch.setattr(settings, "mfa_always_required", True)
     monkeypatch.setattr(settings, "rate_limit_mfa_send_per_user_per_min", 1)
     monkeypatch.setattr(settings, "rate_limit_mfa_send_per_min", 100)
